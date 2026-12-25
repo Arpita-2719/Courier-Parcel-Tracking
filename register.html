@@ -1,222 +1,263 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Swift Courier Tracking | Register Parcel</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swift Courier Tracking | Register Parcel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <nav class="navbar navbar-expand-lg">
-<div class="container">
-<a class="navbar-brand" href="index.html">Swift Courier Tracking</a>
-<button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-<span class="navbar-toggler-icon"></span>
-</button>
-<div class="collapse navbar-collapse" id="navMenu">
-<ul class="navbar-nav ms-auto">
-<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-<li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
-<li class="nav-item"><a class="nav-link" href="rates.html">Rates</a></li>
-<li class="nav-item"><a class="nav-link" href="track.html">Track Parcel</a></li>
-<li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
-</ul>
-</div>
-</div>
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Swift Courier Tracking</a>
+        <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="rates.html">Rates</a></li>
+                <li class="nav-item"><a class="nav-link" href="track.html">Track Parcel</a></li>
+                <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+            </ul>
+        </div>
+    </div>
 </nav>
 
-<section class="hero text-center">
-<div class="container">
-<span class="badge-soft">New shipment</span>
-<h1 class="mt-3">Register Your Parcel</h1>
-<p>Provide the details below to prepare a courier booking.</p>
-</div>
-</section>
+<main>
+    <section class="hero text-center">
+        <div class="container">
+            <span class="badge-soft">New shipment</span>
+            <h1 class="mt-3">Register Your Parcel</h1>
+            <p>Provide the details below to prepare a courier booking.</p>
+        </div>
+    </section>
 
-<section class="form-section">
-<div class="container">
-<div class="row justify-content-center">
-<div class="col-lg-9">
+    <section class="form-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="form-box">
 
-<div class="form-box">
+                        <h2 class="section-title text-center mb-2">
+                            Parcel Registration Form
+                        </h2>
+                        <p class="text-center mb-4">
+                            Complete each section with accurate information.
+                        </p>
 
-<h2 class="section-title text-center mb-2">
-Parcel Registration Form
-</h2>
+                        <!-- SENDER INFORMATION -->
+                        <!-- Backend route and field names must match Flask code. -->
+                        <form action="/register" method="POST">
 
-<p class="text-center mb-4">
-Complete each section with accurate information.
-</p>
+                            <h5 class="mb-3">1. Sender Information</h5>
 
-<form>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label" for="sender_name">Sender Full Name</label>
+                                    <input class="form-control" id="sender_name"
+                                        name="sender_name" type="text"
+                                        autocomplete="name"
+                                        placeholder="Enter sender name" required>
+                                </div>
 
-<!-- SENDER -->
-<h5 class="mb-3">1. Sender Information</h5>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label" for="sender_phone">Phone Number</label>
+                                    <input class="form-control" id="sender_phone"
+                                        name="sender_phone" type="tel"
+                                        inputmode="tel" pattern="03[0-9]{9}"
+                                        title="Enter an 11-digit Pakistani mobile number starting with 03"
+                                        placeholder="03XXXXXXXXX" required>
+                                </div>
 
-<div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label" for="sender_email">Email Address</label>
+                                    <input class="form-control" id="sender_email"
+                                        name="sender_email" type="email"
+                                        autocomplete="email"
+                                        placeholder="name@example.com">
+                                </div>
 
-<div class="col-md-6 mb-3">
-<label class="form-label">Sender Full Name</label>
-<input class="form-control" type="text"
-placeholder="Enter sender name" required>
-</div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label" for="sender_city">Sender City</label>
+                                    <select class="form-select" id="sender_city"
+                                        name="sender_city" required>
+                                        <option value="">Select city</option>
+                                        <option value="Karachi">Karachi</option>
+                                        <option value="Lahore">Lahore</option>
+                                        <option value="Islamabad">Islamabad</option>
+                                        <option value="Hyderabad">Hyderabad</option>
+                                        <option value="Rawalpindi">Rawalpindi</option>
+                                        <option value="Faisalabad">Faisalabad</option>
+                                        <option value="Multan">Multan</option>
+                                        <option value="Peshawar">Peshawar</option>
+                                    </select>
+                                </div>
 
-<div class="col-md-6 mb-3">
-<label class="form-label">Phone Number</label>
-<input class="form-control" type="tel"
-placeholder="03XXXXXXXXX" required>
-</div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label" for="sender_address">Sender Address</label>
+                                    <textarea class="form-control" id="sender_address"
+                                        name="sender_address" rows="2"
+                                        autocomplete="street-address"
+                                        placeholder="Enter complete pickup address" required></textarea>
+                                </div>
+                            </div>
 
-<div class="col-md-6 mb-3">
-<label class="form-label">Email Address</label>
-<input class="form-control" type="email"
-placeholder="name@example.com">
-</div>
+                            <hr>
 
-<div class="col-md-6 mb-3">
-<label class="form-label">Sender City</label>
-<select class="form-select">
-<option value="">Select city</option>
-<option>Karachi</option>
-<option>Lahore</option>
-<option>Islamabad</option>
-<option>Hyderabad</option>
-</select>
-</div>
+                            <!-- RECEIVER INFORMATION -->
+                            <h5 class="mb-3">2. Receiver Information</h5>
 
-<div class="col-12 mb-3">
-<label class="form-label">Sender Address</label>
-<textarea class="form-control" rows="2"
-placeholder="Enter complete pickup address"></textarea>
-</div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label" for="receiver_name">Receiver Full Name</label>
+                                    <input class="form-control" id="receiver_name"
+                                        name="receiver_name" type="text"
+                                        placeholder="Enter receiver name" required>
+                                </div>
 
-</div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label" for="receiver_phone">Receiver Phone</label>
+                                    <input class="form-control" id="receiver_phone"
+                                        name="receiver_phone" type="tel"
+                                        inputmode="tel" pattern="03[0-9]{9}"
+                                        title="Enter an 11-digit Pakistani mobile number starting with 03"
+                                        placeholder="03XXXXXXXXX" required>
+                                </div>
 
-<hr>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label" for="destination_city">Destination City</label>
+                                    <select class="form-select" id="destination_city"
+                                        name="destination_city" required>
+                                        <option value="">Select destination</option>
+                                        <option value="Karachi">Karachi</option>
+                                        <option value="Lahore">Lahore</option>
+                                        <option value="Islamabad">Islamabad</option>
+                                        <option value="Rawalpindi">Rawalpindi</option>
+                                        <option value="Faisalabad">Faisalabad</option>
+                                        <option value="Hyderabad">Hyderabad</option>
+                                        <option value="Multan">Multan</option>
+                                        <option value="Peshawar">Peshawar</option>
+                                    </select>
+                                </div>
 
-<!-- RECEIVER -->
-<h5 class="mb-3">2. Receiver Information</h5>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label" for="receiver_address">Receiver Address</label>
+                                    <input class="form-control" id="receiver_address"
+                                        name="receiver_address" type="text"
+                                        autocomplete="street-address"
+                                        placeholder="Enter delivery address" required>
+                                </div>
+                            </div>
 
-<div class="row">
+                            <hr>
 
-<div class="col-md-6 mb-3">
-<label class="form-label">Receiver Full Name</label>
-<input class="form-control" type="text"
-placeholder="Enter receiver name" required>
-</div>
+                            <!-- PARCEL INFORMATION -->
+                            <h5 class="mb-3">3. Parcel Information</h5>
 
-<div class="col-md-6 mb-3">
-<label class="form-label">Receiver Phone</label>
-<input class="form-control" type="tel"
-placeholder="03XXXXXXXXX" required>
-</div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label" for="weight">Parcel Weight (kg)</label>
+                                    <input class="form-control" id="weight"
+                                        name="weight" type="number"
+                                        min="0.1" max="100" step="0.1"
+                                        placeholder="e.g. 2.5" required>
+                                </div>
 
-<div class="col-md-6 mb-3">
-<label class="form-label">Destination City</label>
-<select class="form-select" required>
-<option value="">Select destination</option>
-<option>Karachi</option>
-<option>Lahore</option>
-<option>Islamabad</option>
-<option>Rawalpindi</option>
-<option>Faisalabad</option>
-<option>Hyderabad</option>
-<option>Multan</option>
-<option>Peshawar</option>
-</select>
-</div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label" for="delivery_type">Delivery Type</label>
+                                    <select class="form-select" id="delivery_type"
+                                        name="delivery_type" required>
+                                        <option value="">Select delivery type</option>
+                                        <option value="Local">Local</option>
+                                        <option value="City to City">City to City</option>
+                                        <option value="Express">Express</option>
+                                    </select>
+                                </div>
 
-<div class="col-md-6 mb-3">
-<label class="form-label">Receiver Address</label>
-<input class="form-control" type="text"
-placeholder="Enter delivery address" required>
-</div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label" for="parcel_category">Parcel Category</label>
+                                    <select class="form-select" id="parcel_category"
+                                        name="parcel_category" required>
+                                        <option value="">Select category</option>
+                                        <option value="Documents">Documents</option>
+                                        <option value="Clothing">Clothing</option>
+                                        <option value="Electronics">Electronics</option>
+                                        <option value="Books">Books</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
 
-</div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label" for="payment_method">Payment Method</label>
+                                    <select class="form-select" id="payment_method"
+                                        name="payment_method" required>
+                                        <option value="">Select payment method</option>
+                                        <option value="Cash on Booking">Cash on Booking</option>
+                                        <option value="Cash on Delivery">Cash on Delivery</option>
+                                    </select>
+                                </div>
 
-<hr>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label" for="description">Parcel Description</label>
+                                    <textarea class="form-control" id="description"
+                                        name="description" rows="3"
+                                        placeholder="Briefly describe the parcel"></textarea>
+                                </div>
+                            </div>
 
-<!-- PARCEL -->
-<h5 class="mb-3">3. Parcel Information</h5>
+                            <div class="highlight-box mb-3">
+                                <strong>Before submitting:</strong>
+                                Check that the sender, receiver, destination and parcel details are correct.
+                            </div>
 
-<div class="row">
+                            <button type="submit" class="btn-main w-100">
+                                Submit Parcel Registration
+                            </button>
 
-<div class="col-md-6 mb-3">
-<label class="form-label">Parcel Weight (kg)</label>
-<input class="form-control" type="number"
-min="0.1" step="0.1"
-placeholder="e.g. 2.5" required>
-</div>
+                            <p class="small-note text-center mt-3 mb-0">
+                                Form submission requires the Python backend route and matching database fields.
+                            </p>
 
-<div class="col-md-6 mb-3">
-<label class="form-label">Delivery Type</label>
-<select class="form-select">
-<option>Standard</option>
-<option>Express</option>
-</select>
-</div>
-
-<div class="col-md-6 mb-3">
-<label class="form-label">Parcel Category</label>
-<select class="form-select">
-<option>Documents</option>
-<option>Clothing</option>
-<option>Electronics</option>
-<option>Books</option>
-<option>Other</option>
-</select>
-</div>
-
-<div class="col-md-6 mb-3">
-<label class="form-label">Payment Method</label>
-<select class="form-select">
-<option>Cash on Booking</option>
-<option>Cash on Delivery</option>
-</select>
-</div>
-
-<div class="col-12 mb-3">
-<label class="form-label">Parcel Description</label>
-<textarea class="form-control" rows="3"
-placeholder="Briefly describe the parcel"></textarea>
-</div>
-
-</div>
-
-<div class="highlight-box mb-3">
-<strong>Before submitting:</strong>
-Check that the sender, receiver, destination and parcel details are correct.
-</div>
-
-<button type="button" class="btn-main w-100">
-Submit Parcel Registration
-</button>
-
-<p class="small-note text-center mt-3 mb-0">
-Demo form only. Saving records and generating tracking IDs
-will be added during backend integration.
-</p>
-
-</form>
-</div>
-</div>
-</div>
-</div>
-</section>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
 
 <footer class="footer">
-<div class="container">
-<div class="row g-4">
-<div class="col-md-5"><h4>Swift Courier 📦</h4><p>Making parcel delivery simple, safe and reliable.</p></div>
-<div class="col-md-3"><h6>Quick Links</h6><p><a href="index.html">Home</a></p><p><a href="services.html">Services</a></p><p><a href="rates.html">Rates</a></p></div>
-<div class="col-md-4"><h6>Contact Information</h6><p>Email: support@swiftcourier.example</p><p>Phone: 021-000-0000</p><p>Karachi, Pakistan</p></div>
-</div>
-<hr>
-<p class="text-center mb-0 small">&copy; 2026 Swift Courier. Academic project demonstration.</p>
-</div>
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-5">
+                <h4>Swift Courier 📦</h4>
+                <p>Making parcel delivery simple, safe and reliable.</p>
+            </div>
+            <div class="col-md-3">
+                <h6>Quick Links</h6>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="services.html">Services</a></p>
+                <p><a href="rates.html">Rates</a></p>
+                <p><a href="track.html">Track Parcel</a></p>
+            </div>
+            <div class="col-md-4">
+                <h6>Contact Information</h6>
+                <p>Email: support@swiftcourier.example</p>
+                <p>Phone: 021-000-0000</p>
+                <p>Karachi, Pakistan</p>
+            </div>
+        </div>
+        <hr>
+        <p class="text-center mb-0 small">
+            © 2026 Swift Courier. Academic project demonstration.
+        </p>
+    </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
