@@ -1,15 +1,7 @@
 CREATE DATABASE IF NOT EXISTS CourierDB;
 
 USE CourierDB;
-CREATE TABLE Customers (
-    customer_id INT AUTO_INCREMENT PRIMARY KEY,
-    full_name VARCHAR(100) NOT NULL,
-    phone VARCHAR(20) NOT NULL,
-    email VARCHAR(100),
-    city VARCHAR(50) NOT NULL,
-    address VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+
 CREATE TABLE Destinations (
     destination_id INT AUTO_INCREMENT PRIMARY KEY,
     city_name VARCHAR(50) NOT NULL UNIQUE,
@@ -18,6 +10,15 @@ CREATE TABLE Destinations (
 
     CHECK (base_charge >= 0),
     CHECK (additional_per_kg >= 0)
+);
+CREATE TABLE Customers (
+    customer_id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    email VARCHAR(100),
+    city VARCHAR(50) NOT NULL,
+    address VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE Parcels (
     parcel_id INT AUTO_INCREMENT PRIMARY KEY,
