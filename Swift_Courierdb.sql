@@ -81,7 +81,17 @@ CREATE TABLE Parcels (
     CHECK (weight_kg > 0),
     CHECK (delivery_charge >= 0)
 );
-
+INSERT INTO Destinations
+(city_name, base_charge, additional_per_kg)
+VALUES
+('Karachi', 200.00, 25.00),
+('Lahore', 250.00, 30.00),
+('Islamabad', 270.00, 32.00),
+('Hyderabad', 220.00, 25.00),
+('Rawalpindi', 270.00, 32.00),
+('Faisalabad', 250.00, 28.00),
+('Multan', 240.00, 27.00),
+('Peshawar', 300.00, 35.00);
 
 INSERT INTO Customers (full_name, phone, email, city, address) VALUES
 ('Ali Khan',    '03001111111', 'ali@example.com', 'Karachi',   'Gulshan'),
@@ -102,17 +112,7 @@ VALUES
 ('SWC100003', 5, 6, 2, 3, 'Express',      'Electronics', 'Cash on Booking',  'Phone',   340, 'In Transit'),
 ('SWC100004', 7, 8, 8, 4, 'City to City', 'Books',       'Cash on Delivery', 'Books',   440, 'Received');
 
-INSERT INTO Destinations
-(city_name, base_charge, additional_per_kg)
-VALUES
-('Karachi', 200.00, 25.00),
-('Lahore', 250.00, 30.00),
-('Islamabad', 270.00, 32.00),
-('Hyderabad', 220.00, 25.00),
-('Rawalpindi', 270.00, 32.00),
-('Faisalabad', 250.00, 28.00),
-('Multan', 240.00, 27.00),
-('Peshawar', 300.00, 35.00);
+
 SELECT
     P.parcel_id,
     P.tracking_number,
