@@ -9,7 +9,7 @@ def create_connection():
         connection = mysql.connector.connect(
             host="localhost",
             user="root",
-            password=os.environ.get("MYSQL_PASSWORD"),
+            password=("Hello23@"),
             database="courierdb",
             port=3306
         )
